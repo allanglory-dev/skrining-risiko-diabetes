@@ -1,0 +1,98 @@
+{
+ "data": "CDC Diabetes Health Indicators (UCI id 891), 253.680 responden BRFSS",
+ "label": "1 = pradiabetes atau diabetes, 0 = tidak",
+ "pembagian": "GroupShuffleSplit 80/20 per kombinasi jawaban, acak 42",
+ "jumlah_latih": 202940,
+ "jumlah_uji": 50740,
+ "validasi_silang": {
+  "Regresi logistik": {
+   "roc_auc_rata": 0.8226,
+   "roc_auc_sd": 0.005,
+   "pr_auc": 0.4033,
+   "precision_pada_recall_80": 0.2992,
+   "spesifisitas_pada_recall_80": 0.6966,
+   "detik": 2
+  },
+  "Random forest": {
+   "roc_auc_rata": 0.8275,
+   "roc_auc_sd": 0.0054,
+   "pr_auc": 0.4278,
+   "precision_pada_recall_80": 0.3013,
+   "spesifisitas_pada_recall_80": 0.6996,
+   "detik": 42
+  },
+  "XGBoost": {
+   "roc_auc_rata": 0.8294,
+   "roc_auc_sd": 0.0051,
+   "pr_auc": 0.4316,
+   "precision_pada_recall_80": 0.3053,
+   "spesifisitas_pada_recall_80": 0.7051,
+   "detik": 14
+  },
+  "LightGBM": {
+   "roc_auc_rata": 0.8303,
+   "roc_auc_sd": 0.0051,
+   "pr_auc": 0.4334,
+   "precision_pada_recall_80": 0.306,
+   "spesifisitas_pada_recall_80": 0.7061,
+   "detik": 11
+  }
+ },
+ "model_terpilih": "LightGBM",
+ "file_model": "diabetes_lightgbm_20261216.joblib",
+ "dasar_pemilihan": "PR-AUC validasi silang tertinggi",
+ "ambang": 0.4939,
+ "target_recall": 0.8,
+ "uji": {
+  "roc_auc": 0.8306,
+  "pr_auc": 0.4362,
+  "recall": 0.8012,
+  "precision": 0.3071,
+  "f1": 0.444,
+  "spesifisitas": 0.7078,
+  "matriks": {
+   "tn": 30914,
+   "fp": 12764,
+   "fn": 1404,
+   "tp": 5658
+  },
+  "ambang_05": {
+   "roc_auc": 0.8306,
+   "pr_auc": 0.4362,
+   "recall": 0.7938,
+   "precision": 0.3087,
+   "f1": 0.4445,
+   "spesifisitas": 0.7125,
+   "matriks": {
+    "tn": 31122,
+    "fp": 12556,
+    "fn": 1456,
+    "tp": 5606
+   }
+  },
+  "brier": 0.1731
+ },
+ "fitur": [
+  "HighBP",
+  "HighChol",
+  "CholCheck",
+  "BMI",
+  "Smoker",
+  "Stroke",
+  "HeartDiseaseorAttack",
+  "PhysActivity",
+  "Fruits",
+  "Veggies",
+  "HvyAlcoholConsump",
+  "AnyHealthcare",
+  "NoDocbcCost",
+  "GenHlth",
+  "MentHlth",
+  "PhysHlth",
+  "DiffWalk",
+  "Sex",
+  "Age",
+  "Education",
+  "Income"
+ ]
+}

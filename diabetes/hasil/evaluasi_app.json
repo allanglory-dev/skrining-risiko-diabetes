@@ -1,0 +1,68 @@
+{
+ "file_model": "diabetes_app_lgbm_20261216.joblib",
+ "fitur": [
+  "HighBP",
+  "HighChol",
+  "CholCheck",
+  "BMI",
+  "Smoker",
+  "Stroke",
+  "HeartDiseaseorAttack",
+  "PhysActivity",
+  "Fruits",
+  "Veggies",
+  "HvyAlcoholConsump",
+  "GenHlth",
+  "MentHlth",
+  "PhysHlth",
+  "DiffWalk",
+  "Sex",
+  "Age"
+ ],
+ "fitur_dikeluarkan": [
+  "Income",
+  "Education",
+  "AnyHealthcare",
+  "NoDocbcCost"
+ ],
+ "roc_auc_cv_21_fitur": 0.8303,
+ "roc_auc_cv_app": 0.8285,
+ "ambang_skor": 0.49,
+ "ambang_risiko": 0.1338,
+ "jumlah_uji": 50740,
+ "uji": {
+  "roc_auc": 0.8287,
+  "pr_auc": 0.4341,
+  "recall": 0.8039,
+  "precision": 0.3021,
+  "f1": 0.4392,
+  "spesifisitas": 0.6998,
+  "matriks": {
+   "tn": 30564,
+   "fp": 13114,
+   "fn": 1385,
+   "tp": 5677
+  },
+  "brier_mentah": 0.1744,
+  "brier_kalibrasi": 0.0967
+ },
+ "shap_rata_abs": {
+  "GenHlth": 0.7426,
+  "HighBP": 0.4752,
+  "Age": 0.4599,
+  "BMI": 0.424,
+  "HighChol": 0.319,
+  "CholCheck": 0.1192,
+  "Sex": 0.1181,
+  "MentHlth": 0.0895,
+  "HvyAlcoholConsump": 0.0749,
+  "HeartDiseaseorAttack": 0.0731,
+  "DiffWalk": 0.0718,
+  "PhysActivity": 0.03,
+  "Fruits": 0.029,
+  "PhysHlth": 0.0276,
+  "Veggies": 0.0274,
+  "Stroke": 0.0231,
+  "Smoker": 0.0212
+ }
+}

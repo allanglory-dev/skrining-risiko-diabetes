@@ -1,0 +1,116 @@
+{
+ "metode": "RandomizedSearchCV, 40 kombinasi, validasi silang 5 lipatan per kombinasi jawaban (StratifiedGroupKFold) di data latih",
+ "ruang": {
+  "n_estimators": "200–1499",
+  "learning_rate": "0,01–0,1 (log)",
+  "num_leaves": "8–127",
+  "min_child_samples": "20–399",
+  "subsample": "0,6–1,0",
+  "colsample_bytree": "0,5–1,0",
+  "reg_lambda": "0,001–10 (log)"
+ },
+ "aturan": "dipakai jika ROC-AUC validasi silang naik >= 0.001",
+ "awal": {
+  "param": {
+   "subsample": 0.8,
+   "num_leaves": 31,
+   "n_estimators": 600,
+   "min_child_samples": 50,
+   "learning_rate": 0.03,
+   "colsample_bytree": 0.8
+  },
+  "roc_auc": 0.8286,
+  "roc_auc_sd": 0.0049,
+  "pr_auc": 0.431
+ },
+ "terbaik": {
+  "param": {
+   "colsample_bytree": 0.7648,
+   "learning_rate": 0.0175,
+   "min_child_samples": 323,
+   "n_estimators": 453,
+   "num_leaves": 19,
+   "reg_lambda": 0.1711,
+   "subsample": 0.9531
+  },
+  "roc_auc": 0.8292,
+  "roc_auc_sd": 0.0049,
+  "pr_auc": 0.4312
+ },
+ "naik_roc_auc": 0.0006,
+ "dipakai": false,
+ "lima_teratas": [
+  {
+   "param": {
+    "colsample_bytree": 0.7648,
+    "learning_rate": 0.0175,
+    "min_child_samples": 323,
+    "n_estimators": 453,
+    "num_leaves": 19,
+    "reg_lambda": 0.1711,
+    "subsample": 0.9531
+   },
+   "roc_auc": 0.8292,
+   "roc_auc_sd": 0.0049,
+   "pr_auc": 0.4312
+  },
+  {
+   "param": {
+    "colsample_bytree": 0.8058,
+    "learning_rate": 0.0102,
+    "min_child_samples": 364,
+    "n_estimators": 674,
+    "num_leaves": 66,
+    "reg_lambda": 0.0398,
+    "subsample": 0.6187
+   },
+   "roc_auc": 0.8289,
+   "roc_auc_sd": 0.005,
+   "pr_auc": 0.4317
+  },
+  {
+   "param": {
+    "colsample_bytree": 0.7117,
+    "learning_rate": 0.0248,
+    "min_child_samples": 155,
+    "n_estimators": 1286,
+    "num_leaves": 18,
+    "reg_lambda": 0.0062,
+    "subsample": 0.8845
+   },
+   "roc_auc": 0.8287,
+   "roc_auc_sd": 0.0049,
+   "pr_auc": 0.4312
+  },
+  {
+   "param": {
+    "colsample_bytree": 0.9189,
+    "learning_rate": 0.0474,
+    "min_child_samples": 170,
+    "n_estimators": 462,
+    "num_leaves": 23,
+    "reg_lambda": 1.8573,
+    "subsample": 0.8221
+   },
+   "roc_auc": 0.8286,
+   "roc_auc_sd": 0.005,
+   "pr_auc": 0.4313
+  },
+  {
+   "param": {
+    "colsample_bytree": 0.9828,
+    "learning_rate": 0.0643,
+    "min_child_samples": 284,
+    "n_estimators": 764,
+    "num_leaves": 9,
+    "reg_lambda": 0.5457,
+    "subsample": 0.7761
+   },
+   "roc_auc": 0.8285,
+   "roc_auc_sd": 0.005,
+   "pr_auc": 0.4308
+  }
+ ],
+ "jumlah_coba": 40,
+ "detik": 953
+}

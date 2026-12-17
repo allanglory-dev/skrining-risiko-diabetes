@@ -1,0 +1,15 @@
+# Repo ini hanya berisi proyek skrining risiko diabetes dan skrip tugas mingguan.
+# Folder lain di Demo App (buku, PPT, proyek lama) sengaja tidak ikut.
+/*
+!/.gitignore
+!/.github/
+!/requirements.txt
+!/diabetes/
+!/tugas_mingguan/
+
+__pycache__/
+*.pyc
+catboost_info/
+
+# dataset CDC diunduh dengan diabetes/unduh_data.py (lisensi tidak tercantum di halaman UCI)
+/diabetes/data/cdc_diabetes_uci891.csv

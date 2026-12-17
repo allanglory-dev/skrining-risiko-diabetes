@@ -1,0 +1,558 @@
+{
+ "m1": {
+  "baris_awal": 100,
+  "baris_bersih": 92,
+  "buang": {
+   "harga_null": 2,
+   "harga_negatif": 6,
+   "nama_kosong": 0
+  },
+  "variasi_kategori_awal": 15,
+  "kategori_bersih": [
+   "",
+   "alat tulis",
+   "elektronik",
+   "fashion",
+   "home appliances",
+   "makanan"
+  ],
+  "kategori_kosong": 2,
+  "pelanggan_unik": 36,
+  "pendapatan": {
+   "home appliances": 7250000,
+   "makanan": 6100000,
+   "fashion": 5650000,
+   "alat tulis": 3500000,
+   "elektronik": 3150000,
+   "(kosong)": 600000
+  }
+ },
+ "m2": {
+  "baris": 25000,
+  "kolom": 7,
+  "kosong": {
+   "berat_paket": 1250,
+   "metode_pembayaran": 500
+  },
+  "memori_mb": 2.24,
+  "memori_dangkal_mb": 2.24,
+  "layanan": {
+   "Reguler": 14982,
+   "Express": 6228,
+   "Kargo": 2516,
+   "Sameday": 1274
+  },
+  "setelah_filter": 21210,
+  "median_berat": 5.04,
+  "bersih": 20797,
+  "kosong_akhir": 0,
+  "baris_gabung": 20797,
+  "status": {
+   "Terlambat": 12859,
+   "Tepat Waktu": 7938
+  },
+  "persen_terlambat": 61.83,
+  "tabel_a": {
+   "Jawa": 6.342,
+   "Sulawesi": 6.434,
+   "Sumatera": 6.413
+  },
+  "tabel_b": {
+   "Bandung": {
+    "Tepat Waktu": 1628,
+    "Terlambat": 2567
+   },
+   "Jakarta": {
+    "Tepat Waktu": 1574,
+    "Terlambat": 2532
+   },
+   "Makassar": {
+    "Tepat Waktu": 1577,
+    "Terlambat": 2562
+   },
+   "Medan": {
+    "Tepat Waktu": 1583,
+    "Terlambat": 2607
+   },
+   "Surabaya": {
+    "Tepat Waktu": 1576,
+    "Terlambat": 2591
+   }
+  }
+ },
+ "m3": {
+  "baris": 1020,
+  "kolom_awal": 12,
+  "kosong": {
+   "Age": 211,
+   "Salary": 24
+  },
+  "median_age": 30.0,
+  "median_salary": 85547.87,
+  "phone_negatif": 1020,
+  "bentuk": [
+   1020,
+   20
+  ],
+  "nan_akhir": 0,
+  "ohe": 15
+ },
+ "m5": {
+  "reg": {
+   "rmse": 2.0206,
+   "r2": 0.989,
+   "detik": 0.0085,
+   "gd_rmse": 2.0331,
+   "gd_r2": 0.9888,
+   "gd_detik": 0.0108,
+   "cv_r2": [
+    0.989,
+    0.9885,
+    0.9888,
+    0.9885,
+    0.9888
+   ],
+   "cv_r2_rata": 0.9887,
+   "cv_r2_sd": 0.0002
+  },
+  "clf": {
+   "0": {
+    "precision": 0.9835,
+    "recall": 0.9853,
+    "f1-score": 0.9844,
+    "n": 1630
+   },
+   "1": {
+    "precision": 0.9346,
+    "recall": 0.927,
+    "f1-score": 0.9308,
+    "n": 370
+   },
+   "akurasi": 0.9745,
+   "macro_f1": 0.9576,
+   "cm": [
+    [
+     1606,
+     24
+    ],
+    [
+     27,
+     343
+    ]
+   ],
+   "cv_f1": [
+    0.9281,
+    0.9413,
+    0.9239,
+    0.9306,
+    0.9455
+   ],
+   "cv_f1_rata": 0.9339,
+   "cv_acc_rata": 0.9757
+  }
+ },
+ "m6": {
+  "baris": 14287,
+  "kelas": {
+   "Backorder": 6445,
+   "Aman": 4713,
+   "Menipis": 3129
+  },
+  "uji": 2858,
+  "kedalaman": [
+   {
+    "max_depth": "tanpa batas",
+    "f1_latih": 0.9999,
+    "f1_uji": 0.5136
+   },
+   {
+    "max_depth": 4,
+    "f1_latih": 0.5459,
+    "f1_uji": 0.5419
+   },
+   {
+    "max_depth": 6,
+    "f1_latih": 0.5858,
+    "f1_uji": 0.5731
+   },
+   {
+    "max_depth": 8,
+    "f1_latih": 0.6317,
+    "f1_uji": 0.5627
+   },
+   {
+    "max_depth": 12,
+    "f1_latih": 0.7934,
+    "f1_uji": 0.5488
+   }
+  ],
+  "model": {
+   "Decision Tree": {
+    "Aman": {
+     "precision": 0.717,
+     "recall": 0.7497,
+     "f1-score": 0.733,
+     "n": 943
+    },
+    "Menipis": {
+     "precision": 0.3959,
+     "recall": 0.155,
+     "f1-score": 0.2227,
+     "n": 626
+    },
+    "Backorder": {
+     "precision": 0.6859,
+     "recall": 0.8658,
+     "f1-score": 0.7654,
+     "n": 1289
+    },
+    "akurasi": 0.6718,
+    "macro_f1": 0.5737,
+    "f1_latih": 0.5864
+   },
+   "Random Forest": {
+    "Aman": {
+     "precision": 0.7144,
+     "recall": 0.772,
+     "f1-score": 0.7421,
+     "n": 943
+    },
+    "Menipis": {
+     "precision": 0.3864,
+     "recall": 0.0815,
+     "f1-score": 0.1346,
+     "n": 626
+    },
+    "Backorder": {
+     "precision": 0.6801,
+     "recall": 0.9007,
+     "f1-score": 0.775,
+     "n": 1289
+    },
+    "akurasi": 0.6788,
+    "macro_f1": 0.5506,
+    "f1_latih": 0.6565
+   },
+   "Gradient Boosting": {
+    "Aman": {
+     "precision": 0.7115,
+     "recall": 0.7741,
+     "f1-score": 0.7415,
+     "n": 943
+    },
+    "Menipis": {
+     "precision": 0.4054,
+     "recall": 0.1198,
+     "f1-score": 0.185,
+     "n": 626
+    },
+    "Backorder": {
+     "precision": 0.694,
+     "recall": 0.8867,
+     "f1-score": 0.7786,
+     "n": 1289
+    },
+    "akurasi": 0.6816,
+    "macro_f1": 0.5684,
+    "f1_latih": 0.6073
+   }
+  },
+  "terbaik": "Gradient Boosting",
+  "lima": {
+   "Daily_Sales": 0.3826,
+   "Stock_Qty": 0.3106,
+   "Lead_Time": 0.2693,
+   "Unit_Price": 0.0293,
+   "Location_Bin_Blok C": 0.002
+  }
+ },
+ "m7": {
+  "baris": 2000,
+  "kelas": {
+   "Approved": 1628,
+   "Rejected": 372
+  },
+  "base": {
+   "latih": 1.0,
+   "uji": 0.8175,
+   "cv": 0.8081,
+   "prec_rej": 0.5152,
+   "rec_rej": 0.2297,
+   "f1_rej": 0.3178,
+   "macro_f1": 0.6062
+  },
+  "tuned": {
+   "latih": 0.7744,
+   "uji": 0.765,
+   "cv": 0.7719,
+   "prec_rej": 0.418,
+   "rec_rej": 0.6892,
+   "f1_rej": 0.5204,
+   "macro_f1": 0.6824
+  },
+  "kombinasi": 160,
+  "param": {
+   "class_weight": "balanced",
+   "max_depth": 4,
+   "max_features": 0.5,
+   "min_samples_leaf": 10,
+   "n_estimators": 400
+  },
+  "cv_f1_terbaik": 0.6975
+ },
+ "m8": {
+  "baris": 4870,
+  "uji": 974,
+  "gagal_uji": 28,
+  "benchmark": {
+   "XGBoost": {
+    "akurasi": 0.985,
+    "recall": 0.536,
+    "f1": 0.667
+   },
+   "LightGBM": {
+    "akurasi": 0.982,
+    "recall": 0.5,
+    "f1": 0.609
+   },
+   "CatBoost": {
+    "akurasi": 0.987,
+    "recall": 0.571,
+    "f1": 0.711
+   }
+  },
+  "param": {
+   "learning_rate": 0.1,
+   "l2_leaf_reg": 1,
+   "iterations": 300,
+   "depth": 6,
+   "auto_class_weights": "SqrtBalanced"
+  },
+  "cv_f1": 0.5932,
+  "akurasi": 0.9867,
+  "recall": 0.5714,
+  "precision": 0.9412,
+  "f1": 0.7111,
+  "cm": [
+   [
+    945,
+    1
+   ],
+   [
+    12,
+    16
+   ]
+  ],
+  "shap": {
+   "press_psi": 0.7283,
+   "temp_c": 0.7052,
+   "vib_hz": 0.5545,
+   "rpm": 0.5142,
+   "rig_loc_Blok Cepu": 0.2558,
+   "pump_type_Positive Displacement": 0.2537,
+   "rig_loc_Blok Rokan": 0.2467,
+   "pump_type_Submersible": 0.2441,
+   "pump_type_Centrifugal": 0.2255,
+   "rig_loc_Blok Mahakam": 0.1663,
+   "rig_loc_Blok Natuna": 0.1382
+  },
+  "arah": {
+   "rpm": 0.19,
+   "temp_c": 0.643,
+   "press_psi": -0.429,
+   "vib_hz": 0.305
+  }
+ },
+ "m9": {
+  "baris": 681,
+  "k": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "inersia": [
+   2073.7,
+   1097.9,
+   811.4,
+   652.0,
+   551.2,
+   479.2,
+   417.3,
+   381.5,
+   352.0
+  ],
+  "silhouette": [
+   0.5228,
+   0.4811,
+   0.4445,
+   0.4245,
+   0.4194,
+   0.39,
+   0.3765,
+   0.3754,
+   0.3824
+  ],
+  "k_opt": 3,
+  "k_silhouette": 2,
+  "ukuran": [
+   233,
+   347,
+   101
+  ],
+  "profil": {
+   "0": {
+    "age": 22.4,
+    "monthly_income_idr": 6217166.8,
+    "monthly_spend_idr": 690757.3,
+    "app_usage_time_hrs": 3.5,
+    "support_tickets_opened": 0.1,
+    "website_visits_per_month": 13.8,
+    "customer_tenure_months": 23.2
+   },
+   "1": {
+    "age": 36.1,
+    "monthly_income_idr": 11231754.1,
+    "monthly_spend_idr": 3244611.8,
+    "app_usage_time_hrs": 13.4,
+    "support_tickets_opened": 2.0,
+    "website_visits_per_month": 16.3,
+    "customer_tenure_months": 24.3
+   },
+   "2": {
+    "age": 35.5,
+    "monthly_income_idr": 25620524.9,
+    "monthly_spend_idr": 11471037.2,
+    "app_usage_time_hrs": 37.9,
+    "support_tickets_opened": 0.5,
+    "website_visits_per_month": 12.7,
+    "customer_tenure_months": 24.0
+   }
+  },
+  "order": 1085,
+  "produk": 9,
+  "itemset": 24,
+  "aturan": 62,
+  "teratas": [
+   {
+    "jika": [
+     "Smartphone",
+     "TWS Earbuds"
+    ],
+    "maka": [
+     "Phone Case",
+     "Screen Protector"
+    ],
+    "support": 0.071,
+    "confidence": 0.6581,
+    "lift": 2.5411
+   },
+   {
+    "jika": [
+     "Phone Case",
+     "Screen Protector"
+    ],
+    "maka": [
+     "Smartphone"
+    ],
+    "support": 0.247,
+    "confidence": 0.9537,
+    "lift": 2.3412
+   },
+   {
+    "jika": [
+     "Mechanical Keyboard",
+     "Wireless Mouse"
+    ],
+    "maka": [
+     "Laptop"
+    ],
+    "support": 0.1041,
+    "confidence": 0.9187,
+    "lift": 2.3021
+   },
+   {
+    "jika": [
+     "Smartphone",
+     "TWS Earbuds"
+    ],
+    "maka": [
+     "Screen Protector"
+    ],
+    "support": 0.0802,
+    "confidence": 0.7436,
+    "lift": 2.2044
+   },
+   {
+    "jika": [
+     "Smartphone",
+     "TWS Earbuds"
+    ],
+    "maka": [
+     "Phone Case"
+    ],
+    "support": 0.0876,
+    "confidence": 0.812,
+    "lift": 2.0926
+   }
+  ],
+  "dukungan_produk": {
+   "Laptop": 0.399,
+   "Mechanical Keyboard": 0.194,
+   "Phone Case": 0.388,
+   "Powerbank": 0.065,
+   "Screen Protector": 0.337,
+   "Smartphone": 0.407,
+   "Smartwatch": 0.072,
+   "TWS Earbuds": 0.181,
+   "Wireless Mouse": 0.343
+  }
+ },
+ "m10": {
+  "baris": 4000,
+  "aksi": {
+   "Retain": 3250,
+   "Upgrade": 435,
+   "Downgrade": 206,
+   "Churn": 109
+  },
+  "persen_downgrade": 5.15,
+  "uji": 800,
+  "downgrade_uji": 41,
+  "laporan": {
+   "0": {
+    "precision": 1.0,
+    "recall": 0.8116,
+    "f1-score": 0.896,
+    "n": 759
+   },
+   "1": {
+    "precision": 0.2228,
+    "recall": 1.0,
+    "f1-score": 0.3644,
+    "n": 41
+   },
+   "akurasi": 0.8213,
+   "macro_f1": 0.6302
+  },
+  "cm": [
+   [
+    616,
+    143
+   ],
+   [
+    0,
+    41
+   ]
+  ],
+  "akurasi_tebak_semua_tidak": 0.9487,
+  "file": "downgrade_pipeline_v1_20261217.pkl",
+  "ukuran_kb": 4.4,
+  "hasil_sama_setelah_dimuat": true
+ }
+}
