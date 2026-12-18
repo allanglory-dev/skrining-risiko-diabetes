@@ -11,5 +11,9 @@ __pycache__/
 *.pyc
 catboost_info/
 
+# hasil npm install dan npm run build (dibuat ulang dari package-lock.json)
+/diabetes/web/node_modules/
+/diabetes/web/dist/
+
 # dataset CDC diunduh dengan diabetes/unduh_data.py (lisensi tidak tercantum di halaman UCI)
 /diabetes/data/cdc_diabetes_uci891.csv

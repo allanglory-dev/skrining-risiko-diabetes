@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-hijau-50: #EEF7F2;
+  --color-hijau-100: #DDEFE5;
+  --color-hijau-200: #BFE0CE;
+  --color-hijau-300: #8FC8AA;
+  --color-hijau-500: #2E9A6B;
+  --color-hijau-600: #1F7A56;
+  --color-hijau-700: #186446;
+  --color-hijau-800: #134F38;
+  --color-tinta: #1D2A33;
+  --color-abu: #5A6872;
+  --color-garis: #E3EAE7;
+  --color-latar: #F5F8F7;
+}
+
+html { background: var(--color-latar); }
+html.dark { background: #0E1714; color-scheme: dark; }
+body { @apply font-sans text-tinta antialiased dark:text-slate-100; }
+
+/* fokus keyboard yang jelas untuk semua elemen interaktif */
+:where(a, button, input, select, summary):focus-visible {
+  outline: 3px solid var(--color-hijau-300);
+  outline-offset: 2px;
+}
+
+input[type="number"]::-webkit-inner-spin-button { opacity: .4; }
+
+@keyframes muncul { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.muncul { animation: muncul .45s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .muncul { animation: none; } }

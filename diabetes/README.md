@@ -10,6 +10,38 @@ Aplikasi ini **bukan alat diagnosis**. Diagnosis diabetes hanya bisa lewat pemer
 
 Judul KP: *Pengembangan Aplikasi Web Skrining Risiko Diabetes Menggunakan LightGBM dan SHAP pada Program Magang di PT Vinix Seven Aurum*. Judul ini belum disetujui Dospem.
 
+## Menjalankan
+
+Butuh Python 3.13, Node.js, dan PostgreSQL. Database lokal dibuat sekali di folder `.pgdata` (port 5433, hanya bisa diakses dari komputer sendiri):
+
+```powershell
+initdb -D ..\.pgdata -U postgres --auth=trust -E UTF8 --no-locale
+# tambahkan "port = 5433" ke ..\.pgdata\postgresql.conf
+pg_ctl -D ..\.pgdata -l ..\.pgdata.log start
+psql -h localhost -p 5433 -U postgres -c "CREATE DATABASE skrining_diabetes;"
+psql -h localhost -p 5433 -U postgres -c "CREATE DATABASE skrining_diabetes_uji;"   # untuk pytest
+```
+
+Lalu:
+
+```powershell
+cd web; npm install; npm run build; cd ..
+uvicorn api.main:app --port 8000      # buka http://localhost:8000
+python -m pytest tests                # uji API (butuh database skrining_diabetes_uji)
+```
+
+Alamat database bisa diganti dengan variabel lingkungan `DATABASE_URL`. Dokumentasi API otomatis ada di http://localhost:8000/docs.
+
+| Endpoint | Fungsi |
+|---|---|
+| `POST /api/skrining` | hitung risiko dari 18 isian, simpan ke PostgreSQL |
+| `GET /api/skrining` | riwayat milik browser ini (header `X-Perangkat`) |
+| `GET /api/skrining/{id}` | detail satu hasil |
+| `DELETE /api/skrining/{id}` | hapus satu hasil |
+| `GET /api/model` | angka evaluasi model untuk halaman Edukasi |
+
+Riwayat tidak memakai akun. Browser membuat id acak sekali dan mengirimnya di header `X-Perangkat`; tabel `skrining` tidak menyimpan nama atau kontak.
+
 ## Data
 
 - **Nama:** CDC Diabetes Health Indicators, UCI Machine Learning Repository id 891 (DOI 10.24432/C53919). File: `data/cdc_diabetes_uci891.csv`. File ini tidak disimpan di repositori; unduh dulu dengan `python unduh_data.py`.
@@ -26,7 +58,9 @@ Judul KP: *Pengembangan Aplikasi Web Skrining Risiko Diabetes Menggunakan LightG
 | Cek data | `cek_data.py` | Jumlah baris, nilai kosong, duplikat, proporsi label → `hasil/cek_data.json` |
 | Bandingkan model | `latih.py` | Regresi logistik, random forest, XGBoost, LightGBM; semua 21 fitur → `hasil/evaluasi.json` |
 | Model aplikasi | `model_app.py` | LightGBM dengan 17 fitur, kalibrasi isotonik, ambang skrining, grafik → `hasil/evaluasi_app.json`, `hasil/grafik/` |
-| Aplikasi web | `app.py`, `fitur.py` | Form 17 pertanyaan, hasil risiko, faktor SHAP |
+| Backend | `api/` (FastAPI), `fitur.py` | API prediksi: validasi isian, risiko terkalibrasi, faktor SHAP, riwayat di PostgreSQL |
+| Frontend | `web/` (React, Vite, Tailwind CSS) | Beranda, formulir 3 langkah, hasil, riwayat, edukasi |
+| Uji API | `tests/test_api.py` | 18 uji pytest pada database uji terpisah |
 | Cek ulang | `cek_ulang.py` | Menghitung ulang angka uji dari model tersimpan dan membandingkannya dengan file hasil |
 
 Keputusan penting:
@@ -59,13 +93,7 @@ Hasil validasi silang 4 model (ROC-AUC, 21 fitur): regresi logistik 0,823, rando
 - Beberapa pola di data terbalik dari sebab-akibat. Contohnya, peminum alkohol berat dan orang yang belum cek kolesterol tampak berisiko lebih rendah. Aplikasi tidak pernah menampilkan dua faktor ini sebagai "menurunkan risiko".
 - Label BMI di aplikasi memakai batas internasional WHO. Untuk BMI 23–25, aplikasi menambahkan catatan dari WHO Expert Consultation (2004) tentang orang Asia.
 
-## Menjalankan
-
-```powershell
-pip install -r ../requirements.txt
-cd diabetes
-streamlit run app.py
-```
+## Melatih ulang
 
 Model yang sudah dilatih ada di folder `model/`, jadi aplikasi bisa langsung dijalankan. Untuk mengulang dari awal, jalankan berurutan: `python unduh_data.py`, `python cek_data.py`, `python latih.py`, `python tuning.py`, `python model_app.py`, `python cek_ulang.py`.
 

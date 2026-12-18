@@ -1,4 +1,9 @@
-streamlit==1.68.0
+fastapi==0.168.3
+uvicorn[standard]==0.57.0
+SQLAlchemy==2.1.10
+psycopg[binary]==3.3.10
+pytest==9.2.0
+httpx==0.29.0
 shap==0.54.1
 catboost==1.2.10
 xgboost==3.4.1
